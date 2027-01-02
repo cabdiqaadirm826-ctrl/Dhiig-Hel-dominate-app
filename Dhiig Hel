@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhiig Hel | Badbaadi Nolol</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+    }
+    header {
+      background: #b51225;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; }
+    main {
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px #0001;
+      margin-bottom: 18px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    button {
+      background: #b51225;
+      color: white;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🩸 DHIIG HEL</h1>
+    <p>Raadi dhiig-bixiye, badbaadi nolol</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Raadi dhiig</h2>
+      <form id="searchForm">
+        <label>Kooxda dhiigga</label>
+        <select id="bloodGroup" required>
+          <option value="">Dooro kooxda dhiigga</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+        <label>Magaalada</label>
+        <input id="city" placeholder="Tusaale: Muqdisho" required>
+        <button type="submit">Raadi dhiig-bixiye</button>
+      </form>
+      <p id="searchMessage"></p>
+    </section>
+
+    <section class="card">
+      <h2>Iska diiwaangeli dhiig-bixiye</h2>
+      <form id="donorForm">
+        <input id="name" placeholder="Magaca oo buuxa" required>
+        <input id="phone" type="tel" placeholder="Lambarka telefoonka" required>
+        <select id="group" required>
+          <option value="">Dooro kooxda dhiigga</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+        <input id="donorCity" placeholder="Magaalada" required>
+        <button type="submit">Isdiiwaangeli</button>
+      </form>
+      <p id="donorMessage"></p>
+    </section>
+  </main>
+
+  <footer>
+    Dhiig Hel © 2027 | Badbaadi Nolol
+  </footer>
+
+  <script>
+    document.getElementById("donorForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("donorMessage").textContent =
+        "Foomka waa la buuxiyey. Database-ka online wali lama xirin.";
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("searchMessage").textContent =
+        "Raadinta online waxay shaqayn doontaa marka database-ka Supabase la xiro.";
+    });
+  </script>
+</body>
+</html>
